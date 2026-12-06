@@ -2,9 +2,10 @@
 
 ## Guards (added after a mistake repeated)
 - Report a test, build or fix as passing only after running it in the same task; quote the command and its result, and write "Not verified:" otherwise.
-- Never report source inspection as runtime verification: reading code proves what it says, not what it does.
-- Never fabricate or extrapolate test results; a result belongs to the run that produced it.
-- Separate historical results from current ones, and say when code changed after the last run.
-- Never claim an external integration (Shopify OAuth, orderCreate, email) works without a real call; state "implemented, not tested with real credentials".
-- Never claim a deployment, migration or file upload happened unless the command that did it ran and reported success.
-- Preserve working architecture — idempotency states, coupon reservation release, token encryption — unless a defect is reproduced; then change the minimum that fixes it.
+- Do not claim external integration success without a real external test; write "implemented, not tested with real credentials" instead.
+- Do not report source inspection as runtime verification: reading code proves what it says, not what it does.
+- Do not claim files were deployed, migrated or uploaded when only local files changed; name the command that ran and its reported result.
+- Do not fabricate or extrapolate test results; a result belongs to the run that produced it.
+- Distinguish historical test results from current task results, and say when code changed after the last run.
+- Preserve working architecture — idempotency states, coupon reservation release, token encryption — unless a defect is reproduced.
+- Make minimal, evidence-driven changes: reproduce the defect first, then change the smallest thing that fixes it.

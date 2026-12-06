@@ -13,6 +13,7 @@
     {
       "binding": "DB",
       "database_name": "codflow-dz",
+      // PLACEHOLDER: replace with the id printed by `npm run db:create` before deploying.
       "database_id": "00000000-0000-4000-8000-000000000000",
       "migrations_dir": "migrations"
     }

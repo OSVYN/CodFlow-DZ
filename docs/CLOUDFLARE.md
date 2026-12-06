@@ -2,6 +2,27 @@
 
 CodFlow DZ runs as one Cloudflare Worker with static assets (`dist/client`), one D1 database, and no other bindings.
 
+## 0. Preflight — replace the placeholders
+
+The repository ships with development placeholders. A deploy succeeds even if you skip this step, and then fails at runtime, so check all four first:
+
+| Where | Placeholder | Replace with |
+| --- | --- | --- |
+| `wrangler.jsonc` → `d1_databases[0].database_id` | `00000000-0000-4000-8000-000000000000` | the id printed by `npm run db:create` (step 1) |
+| `wrangler.jsonc` → `vars.APP_URL` | `http://localhost:3000` | the deployed origin |
+| `wrangler.jsonc` → `vars.SHOPIFY_API_KEY` | `dev_shopify_api_key` | your Shopify app client id |
+| `.dev.vars` / `wrangler secret` | empty | the three secrets in step 2 |
+
+Confirm nothing is left over before deploying:
+
+```bash
+rg -n "00000000-0000-4000|localhost:3000|dev_shopify_api_key" wrangler.jsonc
+```
+
+No output means the config is ready. This is the only automated check available without an account — it proves the config, not the deployment.
+
+If `SIGNING_SECRET` and `TOKEN_ENCRYPTION_KEY` are missing on a non-local host, the Worker refuses every request with a "Server is not configured" error instead of falling back to the development keys (`src/worker/env.ts:65`), so a half-configured deploy fails loudly rather than issuing forgeable sessions.
+
 ## 1. Database
 
 ```bash
