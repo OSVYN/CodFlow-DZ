@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development and set real values for production.
+# Never commit .dev.vars.
+SHOPIFY_API_SECRET=
+# base64 of 32 random bytes: openssl rand -base64 32
+TOKEN_ENCRYPTION_KEY=
+# random hex used to sign sessions, submission tokens and rate-limit keys
+SIGNING_SECRET=
+# optional: comma-separated custom storefront origins allowed to call /api/public
+PUBLIC_ALLOWED_ORIGINS=

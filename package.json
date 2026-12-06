@@ -1,0 +1,50 @@
+{
+  "name": "codflow-dz",
+  "version": "1.0.0",
+  "description": "Algeria's COD Form Generator for Shopify",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev-secrets.mjs && npm run build:embed && vite",
+    "build:embed": "node scripts/build-embed.mjs",
+    "build": "npm run build:embed && npm run typecheck && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json",
+    "test": "vitest run",
+    "db:migrate": "wrangler d1 migrations apply codflow-dz --local",
+    "db:migrate:remote": "wrangler d1 migrations apply codflow-dz --remote",
+    "db:create": "wrangler d1 create codflow-dz"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "clsx": "^2.1.1",
+    "hono": "^4.13.23",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.18.7",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  }
+}

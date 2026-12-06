@@ -1,0 +1,19 @@
+# Build output
+dist/
+.wrangler/
+node_modules/
+
+# Local secrets
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Generated embed bundle (built from src/embed)
+public/embed/v1.js
+public/embed/v1.js.map
+
+# Logs and OS files
+*.log
+.DS_Store
+coverage/

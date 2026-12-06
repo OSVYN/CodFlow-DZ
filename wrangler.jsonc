@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codflow-dz",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/auth/*", "/webhooks/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "codflow-dz",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true },
+  "vars": {
+    // Replace with the deployed worker origin, e.g. https://codflow.example.workers.dev
+    "APP_URL": "http://localhost:3000",
+    // Public Shopify app client id (the secret lives in .dev.vars / wrangler secret put)
+    "SHOPIFY_API_KEY": "dev_shopify_api_key",
+    "SHOPIFY_API_VERSION": "2026-10",
+    // Storefront origins allowed to call /api/public beyond the app origin and connected *.myshopify.com stores
+    "PUBLIC_ALLOWED_ORIGINS": ""
+  }
+}
