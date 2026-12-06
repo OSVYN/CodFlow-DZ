@@ -9,3 +9,4 @@
 - Distinguish historical test results from current task results, and say when code changed after the last run.
 - Preserve working architecture — idempotency states, coupon reservation release, token encryption — unless a defect is reproduced.
 - Make minimal, evidence-driven changes: reproduce the defect first, then change the smallest thing that fixes it.
+- Fix overflow, clipped text, overlap and low contrast that the browser check reports before calling UI work done.

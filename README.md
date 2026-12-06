@@ -54,6 +54,24 @@ Two environment layers are used locally:
 - [docs/API.md](docs/API.md) — the HTTP surface used by the app and by the public form.
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — the failures merchants actually hit.
 
+## Merchant workflow
+
+1. **Connect a store** — sign in, open *Connect*, enter `<store>.myshopify.com`, approve the app. Each form is bound to the store it was created under.
+2. **Create a form** — *Forms → New form*, then in the builder pick the Shopify product and variant the form sells.
+3. **Delivery prices** — set home and desk fees, per-wilaya overrides, and the free-delivery threshold in the Delivery tab; all 69 wilayas and their communes ship with the app.
+4. **Offers and coupons** — quantity offers and coupon limits live in their own tabs; usage counts are per form.
+5. **Export** — *Export* gives a Liquid section, an inline snippet, or a ZIP theme package.
+6. **Install** — paste the section into a template or upload the ZIP assets; options A/B/C are in [docs/INSTALLATION.md](docs/INSTALLATION.md).
+7. **Test a real COD order** — submit the live form, then check *Orders* in Shopify for the `CodFlow DZ` / `COD` tags and the quoted total; see [docs/INSTALLATION.md](docs/INSTALLATION.md#4-test-before-publishing).
+
+## Current limitations
+
+- Theme edits are manual: CodFlow DZ never writes to a theme through the Shopify API.
+- It is a standalone app, not an embedded Shopify admin app.
+- Only the `app/uninstalled` webhook is handled — orders and fulfilment are not synced back from Shopify.
+- The app is built for Algerian COD in DZD; other currencies render but are untested.
+- OAuth, token refresh and `orderCreate` are covered by automated tests with mocked Shopify responses; they have not been run against a live development store.
+
 ## Security notes
 
 - Shopify tokens are AES-GCM encrypted in D1; nothing is kept in plain text.

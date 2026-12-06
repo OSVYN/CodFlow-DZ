@@ -22,6 +22,7 @@ export default function ExportPage() {
   const [form, setForm] = useState<FormRecord | null>(null);
   const [data, setData] = useState<ExportData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -99,19 +100,30 @@ export default function ExportPage() {
           title={`sections/codflow-form.liquid`}
           description={t("liquidExportVersion", { version: data.exportVersion })}
         >
-          <pre className="max-h-[420px] overflow-auto rounded-[9px] bg-heading p-3 font-mono text-[11.5px] leading-relaxed text-[#e6ebe6]" dir="ltr">
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="sections/codflow-form.liquid"
+            className="max-h-[420px] overflow-auto rounded-[9px] bg-heading p-3 font-mono text-[11.5px] leading-relaxed text-[#e6ebe6]"
+            dir="ltr"
+          >
             {data.liquid}
           </pre>
         </SectionCard>
       </div>
 
-      <details className="card p-4 sm:p-5">
+      <details
+        className="card p-4 sm:p-5"
+        onToggle={(event) => setGuideOpen(event.currentTarget.open)}
+      >
         <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
           <FileCode2 className="size-4 text-muted" /> INSTALLATION.md
         </summary>
-        <pre className="mt-3 max-h-[360px] overflow-auto whitespace-pre-wrap rounded-[9px] bg-bg p-3 font-mono text-[11.5px] leading-relaxed text-ink" dir="ltr">
-          {data.guide}
-        </pre>
+        {guideOpen ? (
+          <pre className="mt-3 max-h-[360px] overflow-auto whitespace-pre-wrap rounded-[9px] bg-bg p-3 font-mono text-[11.5px] leading-relaxed text-ink" dir="ltr">
+            {data.guide}
+          </pre>
+        ) : null}
       </details>
 
       <p className="flex items-start gap-2 text-sm text-muted">
